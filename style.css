@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #1e1e1e;
+}
+
+#game {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: skyblue;
+}
+
+#ground {
+    position: absolute;
+    bottom: 120px;
+    width: 100%;
+    height: 15px;
+    background: #4b3525;
+}
+
+#robot {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    bottom: 135px;
+    left: 100px;
+
+    background-image: url("spritesheet.png");
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+
+    background-position: 0px -128px;
+
+    transform: scale(2) scaleX(1);
+    transform-origin: bottom center;
+}
+
+/* IDLE: tercera fila, frames 1-5 */
+.idle {
+    animation: idle 4s steps(1) infinite;
+}
+
+@keyframes idle {
+    0% {
+        background-position: 0px -128px;
+    }
+
+    65% {
+        background-position: 0px -128px;
+    }
+
+    72% {
+        background-position: -64px -128px;
+    }
+
+    79% {
+        background-position: -128px -128px;
+    }
+
+    86% {
+        background-position: -192px -128px;
+    }
+
+    93% {
+        background-position: -256px -128px;
+    }
+
+    100% {
+        background-position: 0px -128px;
+    }
+}
+
+/* CAMINAR: Ãºltima fila, frames 1-7 */
+.walking {
+    animation: walk 0.8s steps(7) infinite;
+}
+
+@keyframes walk {
+    from {
+        background-position: 0px -384px;
+    }
+
+    to {
+        background-position: -448px -384px;
+    }
+}
+
+/* RECOGER: segunda fila, frames 1-5-1 */
+.grabbing {
+    animation: grab 0.9s steps(1) forwards;
+}
+
+@keyframes grab {
+    0% {
+        background-position: 0px -64px;
+    }
+
+    12.5% {
+        background-position: -64px -64px;
+    }
+
+    25% {
+        background-position: -128px -64px;
+    }
+
+    37.5% {
+        background-position: -192px -64px;
+    }
+
+    50% {
+        background-position: -256px -64px;
+    }
+
+    62.5% {
+        background-position: -192px -64px;
+    }
+
+    75% {
+        background-position: -128px -64px;
+    }
+
+    87.5% {
+        background-position: -64px -64px;
+    }
+
+    100% {
+        background-position: 0px -64px;
+    }
+}
+
+#item {
+    position: absolute;
+
+    width: 45px;
+    height: 45px;
+
+    left: 600px;
+    bottom: 145px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.picked {
+    opacity: 0.45;
+}
+
+@keyframes fadeCircle {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.4;
+    }
+}
